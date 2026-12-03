@@ -1,0 +1,311 @@
+/* Piekarnia JKB – styl ulotki ofertowej: czarna tablica, mąka, złoto z logo, kanciasty Saira. */
+
+@font-face { font-family: "Saira"; src: url("../fonts/saira-latin-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Saira"; src: url("../fonts/saira-latin-ext-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; font-style: normal; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --tablica: #161514;     /* czarna tablica */
+  --tablica-2: #1F1D1B;
+  --tablica-3: #2A2724;
+  --kreda: #F2EFE8;       /* tekst – kreda / mąka */
+  --kreda-2: #BDB6AA;
+  --zloto: #D6A84C;       /* złoto z logo */
+  --zloto-2: #EECB7A;
+  --zloto-3: #9E7A2E;
+  --papier: #FBFAF6;      /* biel kartki ulotki */
+  --ink: #1B1917;
+  --muted: #5B554D;
+  --line: #3A3631;
+  --err: #FF8A80;
+  --err-ink: #B3261E;
+
+  --font: "Saira", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --wrap: 1160px;
+  --r: 4px;
+
+  /* drobne ziarno „tablicy” (SVG, bez zewnętrznych plików) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+body {
+  margin: 0;
+  background: var(--tablica) var(--grain);
+  color: var(--kreda);
+  font: 400 1.0625rem/1.65 var(--font);
+  font-stretch: 100%;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--zloto-2); outline-offset: 3px; border-radius: 2px; }
+[hidden] { display: none !important; }
+[id] { scroll-margin-top: 100px; }
+
+/* Nagłówki jak „PIEC DO WYPIEKU” z ulotki: wąskie, pochylone, wersaliki */
+h1, h2 {
+  font-weight: 800; font-stretch: 72%; font-style: italic; text-transform: uppercase;
+  line-height: 1.02; letter-spacing: .005em; margin: 0 0 .45em; text-wrap: balance;
+}
+h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5rem); }
+h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem); }
+h3 { font-size: 1.25rem; font-weight: 700; font-stretch: 90%; line-height: 1.2; margin: 0 0 .4em; }
+p { margin: 0 0 1em; max-width: 62ch; }
+.muted { color: var(--kreda-2); }
+
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+.narrow { max-width: 780px; }
+
+.skip { position: absolute; left: -9999px; top: 0; background: var(--zloto); color: var(--ink); padding: .6rem 1rem; z-index: 100; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- przyciski ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: .75rem 1.4rem;
+  border: 2px solid transparent; border-radius: var(--r);
+  font: 700 1.02rem/1.2 var(--font); font-stretch: 95%; text-decoration: none; cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn-gold { background: linear-gradient(180deg, var(--zloto-2), var(--zloto)); color: var(--ink); border-color: var(--zloto); }
+.btn-gold:hover { background: var(--zloto-2); }
+.btn-line { border-color: rgba(242,239,232,.5); color: var(--kreda); }
+.btn-line:hover { border-color: var(--zloto-2); color: var(--zloto-2); }
+.btn-sm { min-height: 42px; padding: .5rem 1rem; font-size: .95rem; }
+.btn-wide { width: 100%; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+/* ---------- nagłówek strony ---------- */
+.top { position: sticky; top: 0; z-index: 50; background: var(--tablica); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 88px; }
+.brand img { width: auto; height: 76px; margin: 6px 0; }
+@media (max-width: 600px) { .top-in { min-height: 72px; } .brand img { height: 60px; } }
+.nav { display: flex; align-items: center; gap: 1.4rem; }
+.nav a { text-decoration: none; font-size: .98rem; font-weight: 500; }
+.nav a:not(.btn):hover { color: var(--zloto-2); }
+.nav-tel { font-weight: 700 !important; color: var(--zloto-2); font-variant-numeric: tabular-nums; }
+.nav-toggle { display: none; }
+
+@media (max-width: 1000px) {
+  .nav-toggle {
+    display: inline-flex; min-height: 44px; padding: .5rem .9rem; border-radius: var(--r);
+    background: transparent; color: var(--kreda); border: 1px solid rgba(242,239,232,.4); font: 600 .95rem var(--font); cursor: pointer;
+  }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--tablica); padding: .5rem 1.25rem 1.25rem; border-bottom: 1px solid var(--line); }
+  .nav.open { display: flex; }
+  .nav a { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .nav .btn { margin-top: 1rem; border-bottom: 0; }
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding: clamp(2.5rem, 6vw, 5rem) 0 0; overflow: hidden; }
+/* mąka rozsypana na tablicy – jedyny ozdobnik strony */
+.hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none;
+  background:
+    radial-gradient(60% 90% at 30% 110%, rgba(242,239,232,.16), transparent 70%),
+    radial-gradient(40% 70% at 75% 115%, rgba(242,239,232,.12), transparent 70%);
+}
+.hero-in { display: grid; gap: 2.5rem; align-items: center; position: relative; z-index: 1; }
+.hero-sub { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); font-weight: 700; font-stretch: 85%; color: var(--zloto-2); margin: -.2em 0 .8em; line-height: 1.2; }
+.hero .lead { font-size: 1.15rem; color: var(--kreda-2); margin-bottom: 1.75rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-img { margin: 0; }
+.hero-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+
+.facts { list-style: none; padding: 0; margin-top: clamp(2.5rem, 5vw, 4rem); margin-bottom: 0; display: grid; position: relative; z-index: 1; }
+.facts li { padding: 1.2rem 0; display: flex; flex-direction: column; gap: .1rem; border-top: 1px solid var(--line); }
+.facts strong { font-size: 1.15rem; font-weight: 700; font-stretch: 85%; color: var(--zloto-2); }
+.facts span { color: var(--kreda-2); font-size: .97rem; }
+@media (min-width: 700px) { .facts { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+@media (min-width: 1000px) {
+  .hero-in { grid-template-columns: 1.05fr 1fr; gap: 4rem; }
+  .facts { grid-template-columns: repeat(4, 1fr); column-gap: 0; }
+  .facts li { padding: 1.6rem 1.5rem 2.2rem; border-top: 0; }
+  .facts li:first-child { padding-left: 0; }
+  .facts li + li { border-left: 1px solid var(--line); }
+}
+
+/* ---------- sekcje i złote linie jak na ulotce ---------- */
+.sec { position: relative; padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.sec::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(100% - 2.5rem, var(--wrap)); height: 2px;
+  background: linear-gradient(90deg, transparent, var(--zloto-3) 15%, var(--zloto-2) 50%, var(--zloto-3) 85%, transparent);
+}
+.sec-alt { background: var(--tablica-2) var(--grain); }
+.sec-lead { color: var(--kreda-2); margin-bottom: 2rem; }
+
+.split { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 1fr 1fr; gap: 4.5rem; }
+  .split-img { grid-template-columns: .95fr 1fr; }
+}
+.photo { margin: 0; }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+
+/* ---------- przykład rozliczenia (bloczek papierowy) ---------- */
+.slip {
+  margin: 0; background: var(--papier); color: var(--ink);
+  padding: 1.6rem 1.6rem 1.25rem; border-radius: 2px;
+  box-shadow: 0 24px 50px -24px rgba(0,0,0,.9);
+  transform: rotate(-1.2deg); position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.slip::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+  background: linear-gradient(-45deg, transparent 6px, var(--papier) 0) 0 0 / 12px 10px repeat-x,
+              linear-gradient(45deg, transparent 6px, var(--papier) 0) 0 0 / 12px 10px repeat-x;
+}
+.slip-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .9rem; color: var(--muted); padding-bottom: .9rem; border-bottom: 2px dashed #D3CFC6; }
+.slip-head span:first-child { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.slip table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; }
+.slip th, .slip td { padding: .5rem 0; text-align: right; border-bottom: 1px solid #E2DED5; }
+.slip tbody th, .slip thead th:first-child { text-align: left; font-weight: 500; }
+.slip thead th { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.slip td:last-child { color: var(--err-ink); font-weight: 600; }
+.slip-sum { font-size: 1.4rem; font-weight: 700; font-stretch: 85%; margin: 0 0 .35rem; }
+.slip-sum strong { background: var(--zloto-2); padding: 0 .25em; border-radius: 3px; }
+.slip-note { font-size: .82rem; color: var(--muted); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .slip { transform: none; } }
+
+/* ---------- piec ---------- */
+.slogan { font-size: 1.3rem; font-weight: 700; font-stretch: 85%; font-style: italic; text-transform: uppercase; color: var(--zloto-2); }
+.ticks { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .5rem; }
+.ticks li { position: relative; padding-left: 1.9rem; font-weight: 600; }
+.ticks li::before {
+  content: ""; position: absolute; left: .15rem; top: .45em; width: .9rem; height: .5rem;
+  border-left: 3px solid var(--zloto-2); border-bottom: 3px solid var(--zloto-2); transform: rotate(-45deg);
+}
+#piec .muted { font-size: .95rem; margin-bottom: 1.5rem; }
+
+/* ---------- dla kogo ---------- */
+.who { display: grid; margin-top: 2rem; border-top: 2px solid var(--zloto); }
+.who article { padding: 1.5rem 0 1.25rem; border-bottom: 1px solid var(--line); }
+.who h3 { color: var(--zloto-2); }
+.who p { color: var(--kreda-2); margin: 0; }
+@media (min-width: 760px) { .who { grid-template-columns: 1fr 1fr; column-gap: 3rem; } }
+@media (min-width: 1100px) {
+  .who { grid-template-columns: repeat(4, 1fr); column-gap: 2rem; }
+  .who article { border-bottom: 0; padding-top: 1.75rem; }
+}
+
+/* ---------- oferta: lista jak w cenniku, z kropkami, bez cen ---------- */
+.shots { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+.shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); }
+@media (min-width: 760px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+
+.menu { display: grid; gap: 2rem 3.5rem; }
+@media (min-width: 760px) { .menu { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .menu-group:first-child { grid-row: span 3; } }
+.menu h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 72%; font-style: italic; text-transform: uppercase; color: var(--zloto-2); padding-bottom: .45rem; border-bottom: 2px solid var(--zloto-3); margin-bottom: .6rem; }
+.menu ul { list-style: none; padding: 0; margin: 0; }
+.menu li { display: flex; align-items: baseline; gap: .4rem; padding: .28rem 0; font-size: 1.06rem; }
+.m-name { flex: 0 1 auto; }
+.m-dots { flex: 1 1 auto; min-width: 1.5rem; border-bottom: 2px dotted rgba(242,239,232,.35); transform: translateY(-.3em); }
+.m-weight { flex: none; color: var(--kreda-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- kroki ---------- */
+.steps { list-style: none; counter-reset: k; padding: 0; margin: 2rem 0 0; display: grid; gap: 2rem; }
+.steps li { counter-increment: k; position: relative; padding-left: 4.25rem; }
+.steps li::before {
+  content: counter(k); position: absolute; left: 0; top: -.1rem;
+  width: 3rem; height: 3rem; display: grid; place-items: center;
+  border-radius: 50%; border: 2px solid var(--zloto); color: var(--zloto-2);
+  font-size: 1.4rem; font-weight: 800; font-style: italic;
+}
+.steps p { color: var(--kreda-2); margin: 0; }
+@media (min-width: 900px) {
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .steps li { padding-left: 0; padding-top: 4.25rem; }
+}
+
+/* ---------- warunki ---------- */
+.terms { margin: 0; display: grid; border-top: 2px solid var(--zloto); }
+.terms div { display: grid; gap: .15rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.terms dt { font-weight: 700; color: var(--zloto-2); }
+.terms dd { margin: 0; color: var(--kreda-2); }
+@media (min-width: 600px) { .terms div { grid-template-columns: 12rem 1fr; gap: 1rem; } }
+
+.addr { color: var(--kreda-2); }
+.addr a { color: var(--zloto-2); font-weight: 600; }
+
+/* ---------- FAQ ---------- */
+details { border-bottom: 1px solid var(--line); }
+details:first-of-type { border-top: 2px solid var(--zloto); margin-top: 1.5rem; }
+summary { cursor: pointer; list-style: none; padding: 1.1rem 2.5rem 1.1rem 0; position: relative; font-size: 1.12rem; font-weight: 600; }
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: ""; position: absolute; right: .35rem; top: 50%; width: .65rem; height: .65rem;
+  border-right: 2px solid var(--zloto-2); border-bottom: 2px solid var(--zloto-2);
+  transform: translateY(-70%) rotate(45deg); transition: transform .2s;
+}
+details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+details p { color: var(--kreda-2); padding-bottom: 1.1rem; margin: 0; }
+
+/* ---------- kontakt / formularz ---------- */
+.split-form { align-items: start; }
+.kontakt-txt p { color: var(--kreda-2); }
+.kontakt-tel { margin-top: 2rem; }
+.kontakt-tel a { display: inline-block; margin-top: .2rem; font-size: clamp(2rem, 1.4rem + 2.2vw, 2.8rem); font-weight: 800; font-stretch: 80%; line-height: 1.1; color: var(--zloto-2); text-decoration: none; }
+.kontakt-tel a:hover, .kontakt-mail a:hover { text-decoration: underline; }
+.kontakt-mail a { color: var(--kreda); font-size: 1.15rem; font-weight: 600; text-decoration: none; }
+.kontakt-addr { font-size: .95rem; margin-top: 2rem; }
+
+.form, .form-done { background: var(--papier); color: var(--ink); border-radius: var(--r); padding: clamp(1.4rem, 3vw, 2.25rem); border-top: 4px solid var(--zloto); }
+.form-done h3 { font-size: 1.6rem; }
+.form-done a { color: var(--ink); font-weight: 700; }
+.f-row { display: grid; gap: 0 1rem; }
+@media (min-width: 560px) { .f-row { grid-template-columns: 1fr 1fr; } }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: .35rem; }
+.opt { font-weight: 400; color: var(--muted); }
+.field input[type="text"], .field input[type="tel"], .field input[type="email"], .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: .65rem .8rem;
+  font: inherit; color: var(--ink); background: #fff;
+  border: 1.5px solid #B9B3A8; border-radius: var(--r);
+}
+.field textarea { resize: vertical; min-height: 5.5rem; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(214,168,76,.55); }
+.field [aria-invalid="true"] { border-color: var(--err-ink); }
+.err { color: var(--err-ink); font-size: .88rem; margin: .3rem 0 0; }
+.err:empty { display: none; }
+.check { display: grid; grid-template-columns: auto 1fr; gap: .35rem .7rem; align-items: start; }
+.check input { width: 1.3rem; height: 1.3rem; margin: .2rem 0 0; accent-color: var(--zloto-3); }
+.check label { font-weight: 400; font-size: .92rem; color: var(--muted); margin: 0; }
+.check label a { color: var(--ink); }
+.check .err { grid-column: 2; }
+#piec + label, .check input#piec + label { color: var(--ink); font-weight: 600; }
+.form-msg { background: #FBE9E7; color: var(--err-ink); border-left: 4px solid var(--err-ink); padding: .75rem 1rem; margin-bottom: 1.25rem; font-size: .95rem; border-radius: 2px; }
+.form-foot { font-size: .88rem; color: var(--muted); text-align: center; margin: .8rem auto 0; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- stopka ---------- */
+.foot { position: relative; border-top: 2px solid var(--zloto-3); background: #0F0E0D; color: var(--kreda-2); padding: 2.5rem 0 6rem; font-size: .92rem; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.foot-logo { width: auto; height: 72px; }
+.foot strong { color: var(--kreda); }
+.foot a { color: var(--kreda); }
+@media (min-width: 761px) { .foot { padding-bottom: 2.5rem; } }
+
+/* ---------- pasek mobilny ---------- */
+.mbar { display: none; }
+@media (max-width: 760px) {
+  .mbar {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: .5rem;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom));
+    background: var(--tablica); border-top: 1px solid var(--zloto-3);
+  }
+  .mbar .btn { min-height: 46px; padding: .5rem; }
+}
+
+/* ---------- strony proste (dziękujemy, 404, polityka) ---------- */
+.simple { width: min(100% - 2.5rem, 760px); margin: 0 auto; padding: 2.5rem 0 4rem; }
+.simple .brand { display: inline-block; margin-bottom: 2rem; }
+.simple .brand img { height: 96px; }
+.simple h2 { font-size: 1.6rem; margin-top: 2rem; }
+.simple p { color: var(--kreda-2); }
+.simple a:not(.btn) { color: var(--zloto-2); }
