@@ -254,6 +254,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .rzeka-t { fill: rgba(242,239,232,.4); font-size: 15px; font-style: italic; }
 .zone { opacity: .17; }
 .zone polygon { fill: var(--zloto); stroke: var(--zloto); stroke-width: 76; stroke-linejoin: round; }
+.zone circle { fill: var(--zloto); }
 .pt text { fill: var(--kreda); font-size: 19px; font-weight: 500; }
 .pt.major text { font-size: 24px; font-weight: 700; }
 .pt-staly circle { fill: var(--zloto-2); }
