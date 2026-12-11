@@ -1,6 +1,6 @@
 /* Piekarnia JKB – v3. Tablica i złoto z ulotki, podane nowocześniej:
    jeden krój (Saira, oś szerokości), duże zdjęcia, „papiery” na tablicy (rachunek, oferta, zamówienie),
-   mapa dostaw jako jedyny mocny ozdobnik. */
+   kierunki dostaw dużą typografią jako mocny akcent. */
 
 @font-face { font-family: "Saira"; src: url("../fonts/saira-latin-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Saira"; src: url("../fonts/saira-latin-ext-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 125%; font-style: normal; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -242,45 +242,22 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .who dd { margin: 0; color: var(--kreda-2); max-width: 62ch; }
 @media (min-width: 760px) { .who dl div { grid-template-columns: 17rem 1fr; } }
 
-/* ---------- obszar dostaw + mapa ---------- */
-.obszar-in { display: grid; gap: 2.5rem; align-items: start; }
-@media (min-width: 1000px) { .obszar-in { grid-template-columns: 1.6fr 1fr; gap: 3.5rem; } }
-.mapa { margin: 0; }
-.mapa svg { display: block; width: 100%; height: auto; font-family: var(--font); }
-.mapa figcaption { color: var(--kreda-2); font-size: .88rem; margin-top: .75rem; }
-.rings circle { fill: none; stroke: rgba(242,239,232,.14); stroke-width: 1.5; stroke-dasharray: 3 7; }
-.rings text { fill: rgba(189,182,170,.7); font-size: 14px; }
-.rzeka { fill: none; stroke: rgba(242,239,232,.16); stroke-width: 4; stroke-linecap: round; }
-.rzeka-t { fill: rgba(242,239,232,.4); font-size: 15px; font-style: italic; }
-.zone { opacity: .17; }
-.zone polygon { fill: var(--zloto); stroke: var(--zloto); stroke-width: 76; stroke-linejoin: round; }
-.zone circle { fill: var(--zloto); }
-.pt text { fill: var(--kreda); font-size: 19px; font-weight: 500; }
-.pt.major text { font-size: 24px; font-weight: 700; }
-.pt-staly circle { fill: var(--zloto-2); }
-.pt-tel circle { fill: var(--tablica-2); stroke: var(--zloto-2); stroke-width: 2.5; }
-.pt-tel text { fill: var(--kreda-2); }
-.baza circle { fill: var(--zloto-2); }
-.baza .baza-ring { fill: none; stroke: var(--zloto-2); stroke-width: 2; }
-.baza text { fill: var(--zloto-2); font-size: 21px; font-weight: 800; font-style: italic; font-stretch: 80%; }
-.baza .baza-sub { fill: var(--kreda-2); font-size: 16px; font-weight: 500; font-style: normal; font-stretch: 100%; }
-@media (max-width: 640px) {
-  .pt.minor text, .rings text, .rzeka-t, .baza .baza-sub { display: none; }
-  .pt.major text { font-size: 38px; }
-  .baza text { font-size: 34px; }
-  .pt circle { r: 11px; }
+/* ---------- obszar dostaw ---------- */
+.kierunki { margin: 0; border-bottom: 1px solid var(--line); }
+.kierunki > div { display: grid; gap: .4rem 2rem; padding: clamp(1.1rem, 2.4vw, 1.7rem) 0; border-top: 1px solid var(--line); align-items: baseline; }
+.kierunki dt { font-weight: 700; font-stretch: 90%; color: var(--zloto-2); font-size: 1.1rem; }
+.kierunki dd { margin: 0; }
+.miasta {
+  list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .05em .4em;
+  font-weight: 800; font-stretch: 72%; font-style: italic; text-transform: uppercase;
+  font-size: clamp(1.6rem, .9rem + 2.3vw, 2.75rem); line-height: 1.08; letter-spacing: -.005em;
 }
-
-.obszar-txt h3 { display: flex; align-items: center; gap: .6rem; }
-.obszar-txt h3 + .towns { margin-bottom: 1.9rem; }
-.dot { flex: none; width: 13px; height: 13px; border-radius: 50%; }
-.dot-staly { background: var(--zloto-2); }
-.dot-tel { border: 2.5px solid var(--zloto-2); }
-.towns { list-style: none; padding: 0; margin: .6rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-.towns li { padding: .3rem .8rem; border: 1px solid rgba(214,168,76,.45); background: rgba(214,168,76,.12); border-radius: 999px; font-size: .98rem; font-weight: 500; }
-.towns-tel li { background: transparent; border: 1px dashed rgba(242,239,232,.35); color: #D9D3C8; }
-.obszar-txt p { color: var(--kreda-2); }
-.obszar-txt .btn { margin-top: .25rem; }
+.miasta li:not(:last-child)::after { content: "/"; content: "/" / ""; margin-left: .4em; color: var(--zloto); font-weight: 400; }
+@media (min-width: 760px) { .kierunki > div { grid-template-columns: 15rem 1fr; } }
+.dalej { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: 1.25rem 3rem; align-items: center; }
+.dalej h3 { margin: 0 0 .4rem; }
+.dalej p { color: var(--kreda-2); margin: 0; max-width: 62ch; }
+@media (min-width: 900px) { .dalej { grid-template-columns: 1fr auto; } }
 
 /* ---------- jak zaczynamy + warunki ---------- */
 .start { display: grid; gap: 3rem; align-items: start; }
