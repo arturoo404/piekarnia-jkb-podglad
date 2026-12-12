@@ -1,4 +1,4 @@
-// Piekarnia JKB – menu mobilne i wysyłka formularza bez przeładowania.
+// Piekarnia JKB – menu mobilne, ruch przy przewijaniu i wysyłka formularza bez przeładowania.
 // Bez JS strona i formularz działają normalnie (zwykły POST).
 (function () {
   'use strict';
@@ -19,6 +19,83 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); toggle.focus(); }
+    });
+  }
+
+  // --- ruch: pojawianie się przy przewijaniu i lekki paralaks zdjęć ---
+  // Bez JS albo przy włączonym w systemie „ogranicz ruch” wszystko jest od razu widoczne.
+  var still = !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var topBar = document.querySelector('.top');
+  if (!still && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        // Elementy, które wchodzą razem, pojawiają się po kolei.
+        en.target.style.setProperty('--rv-d', Math.min(k++, 5) * 90 + 'ms');
+        en.target.classList.add('rv-in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+
+    var mark = function (sel, kind) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        // Ukrywamy tylko to, czego jeszcze nie widać – treść nie mruga przy wczytaniu.
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('rv', 'rv-' + kind);
+        io.observe(el);
+      });
+    };
+    mark('.zwroty-txt, .piec-img, .piec-txt, .sec-head, .shot, .who, .kierunki > div, .dalej, .start h2, .steps > li, .terms-box, ' +
+         '.onas-img, .onas-in > div, .faq > h2, .faq-list > details, .kontakt-txt, .foot-info', 'up');
+    mark('.slip, .sheet, .form, .foot-map', 'paper');
+  }
+
+  var hero = document.querySelector('.hero');
+  var heroBg = document.querySelector('.hero-bg');
+  var frames = still ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-px]'));
+  var ticking = false;
+  var onFrame = function () {
+    ticking = false;
+    var y = window.pageYOffset;
+    var vh = window.innerHeight;
+    if (topBar) topBar.classList.toggle('is-scrolled', y > 8);
+    if (still) return;
+    // Tło hero przesuwa się wolniej niż strona.
+    if (hero && heroBg && y < hero.offsetHeight) heroBg.style.setProperty('--py', (y * 0.3).toFixed(1) + 'px');
+    frames.forEach(function (box) {
+      var r = box.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      // p = 1 gdy ramka wchodzi od dołu, -1 gdy wychodzi górą; zdjęcie przesuwa się o maks. 5% wysokości ramki.
+      var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      box.style.setProperty('--py', (-p * r.height * 0.05).toFixed(1) + 'px');
+    });
+  };
+  var onScroll = function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onFrame); }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onFrame();
+
+  // --- mapa Google dopiero po kliknięciu (do tego czasu nic nie łączy się z Google) ---
+  // Bez JS link po prostu otwiera Mapy Google w nowej karcie.
+  var mapBox = document.querySelector('.map-box');
+  if (mapBox) {
+    mapBox.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var live = document.createElement('div');
+      live.className = 'map-box is-live';
+      var frame = document.createElement('iframe');
+      frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent('Podbory 17, 32-050 Skawina') + '&hl=pl&z=15&output=embed';
+      frame.title = 'Mapa Google: Piekarnia JKB, ul. Podbory 17, 32-050 Skawina';
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      live.appendChild(frame);
+      mapBox.parentNode.replaceChild(live, mapBox);
+      var cap = document.querySelector('.map-cap');
+      if (cap) cap.querySelectorAll('.map-src, .map-note').forEach(function (el) { el.hidden = true; });
+      frame.focus();
     });
   }
 

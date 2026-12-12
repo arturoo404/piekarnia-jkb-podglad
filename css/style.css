@@ -83,7 +83,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .btn[disabled] { opacity: .6; cursor: progress; }
 
 /* ---------- nagłówek strony ---------- */
-.top { position: sticky; top: 0; z-index: 50; background: rgba(22,21,20,.96); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 50; background: rgba(22,21,20,.96); border-bottom: 1px solid var(--line); transition: box-shadow .3s; }
+.top.is-scrolled { box-shadow: 0 14px 34px -22px rgba(0,0,0,.95); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 80px; }
 .brand img { width: auto; height: 68px; margin: 6px 0; }
 @media (max-width: 600px) { .top-in { min-height: 68px; } .brand img { height: 56px; } }
@@ -203,12 +204,13 @@ p { margin: 0 0 1em; max-width: 62ch; }
 
 /* ---------- oferta ---------- */
 .shots { display: grid; gap: .75rem; grid-template-columns: 1fr 1fr; }
-.shots img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+.shot { border-radius: 2px; }
+.shot img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .shot-big { grid-column: 1 / -1; }
 @media (min-width: 760px) {
   .shots { grid-template-columns: 1.9fr 1fr; grid-template-rows: 1fr 1fr; }
   .shot-big { grid-column: 1; grid-row: 1 / span 2; }
-  .shots img:not(.shot-big) { aspect-ratio: auto; }
+  .shot:not(.shot-big) img { aspect-ratio: auto; }
 }
 
 /* karta oferty – papier jak cennik z ulotki, bez cen */
@@ -284,7 +286,8 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .onas-in { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 900px) { .onas-in { grid-template-columns: .85fr 1.15fr; gap: 5rem; } }
 .onas-img { margin: 0; }
-.onas-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+.onas-img { border-radius: 2px; }
+.onas-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .onas p { color: #D9D3C8; }
 .nap { font-style: normal; color: var(--kreda-2); line-height: 1.85; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .nap strong { color: var(--kreda); }
@@ -349,14 +352,54 @@ details p { color: var(--kreda-2); padding-bottom: 1.2rem; margin: 0; }
 .form-foot { font-size: .88rem; color: var(--muted); text-align: center; margin: .8rem auto 0; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-/* ---------- stopka ---------- */
-.foot { background: #0F0E0D; color: var(--kreda-2); padding: 3rem 0 6.5rem; font-size: .93rem; border-top: 1px solid var(--line); }
-.foot-in { display: grid; gap: 1.5rem 3rem; align-items: center; }
+/* ---------- stopka z mapą dojazdu ---------- */
+.foot { background: #0F0E0D; color: var(--kreda-2); padding: clamp(3rem, 6vw, 4.5rem) 0 6.5rem; font-size: .93rem; border-top: 1px solid var(--line); }
+.foot-in { display: grid; gap: 2.5rem; align-items: center; }
 .foot-in p { margin: 0; }
-@media (min-width: 761px) { .foot { padding-bottom: 3rem; } .foot-in { grid-template-columns: auto 1fr 1fr 1fr; } }
+@media (min-width: 761px) { .foot { padding-bottom: clamp(3rem, 6vw, 4.5rem); } }
+@media (min-width: 960px) { .foot-in { grid-template-columns: 1fr 1.05fr; gap: 4.5rem; } }
+.foot-info { display: grid; gap: 1.5rem 2rem; align-items: start; }
+@media (min-width: 560px) { .foot-info { grid-template-columns: auto 1fr; } }
 .foot-logo { width: auto; height: 72px; }
+.foot-cols { display: grid; gap: 1.4rem 2.5rem; line-height: 1.7; }
+@media (min-width: 560px) { .foot-cols { grid-template-columns: 1fr 1fr; } }
+.foot-h { color: var(--zloto-2); font-weight: 700; font-stretch: 88%; font-size: 1rem; margin-bottom: .3rem !important; }
+.foot-legal { grid-column: 1 / -1; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .foot strong { color: var(--kreda); }
 .foot a { color: var(--kreda); }
+
+/* mapa jak papierowa karta przypięta do tablicy; obraz z OpenStreetMap leży na naszym serwerze (bez cookies i skryptów z zewnątrz) */
+.foot-map { margin: 0; }
+.map-box {
+  position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10;
+  background: var(--papier); border-radius: 2px; transform: rotate(.8deg);
+  box-shadow: 0 30px 70px -36px rgba(0,0,0,1), 0 0 0 6px var(--papier);
+}
+.map-box img { width: 100%; height: 100%; object-fit: cover; transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+.map-box:hover img { scale: 1.04; }
+.map-pin { position: absolute; left: 50%; top: 50%; width: 34px; height: 46px; translate: -50% -100%; }
+.map-pin svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); position: relative; }
+.map-pin::before {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 46px; height: 18px; margin: 0 0 -9px -23px;
+  border: 2px solid var(--zloto-ink); border-radius: 50%; animation: pin-puls 2.6s ease-out infinite;
+}
+.map-tag {
+  position: absolute; left: calc(50% + 24px); top: calc(50% - 46px);
+  background: var(--tablica); color: var(--zloto-2); padding: .3rem .65rem; border-radius: 2px;
+  font-weight: 700; font-stretch: 88%; font-size: .95rem; white-space: nowrap; box-shadow: 0 8px 18px -10px rgba(0,0,0,.9);
+}
+.map-load {
+  position: absolute; left: 1rem; bottom: 1rem; padding: .55rem 1rem; border-radius: var(--r);
+  background: var(--zloto); color: var(--ink); font-weight: 700; font-stretch: 92%; font-size: .95rem;
+  box-shadow: 0 10px 22px -12px rgba(0,0,0,.9); transition: background-color .15s;
+}
+.map-box:hover .map-load { background: var(--zloto-2); }
+.map-box iframe { display: block; width: 100%; height: 100%; border: 0; }
+.map-box.is-live { transform: none; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.map-note { flex-basis: 100%; color: var(--kreda-2); opacity: .8; }
+.map-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.5rem; margin-top: 1.3rem; font-size: .85rem; }
+.map-cap .map-route { color: var(--zloto-2); font-weight: 700; font-size: 1rem; }
+@keyframes pin-puls { 0% { scale: .4; opacity: .9; } 80%, 100% { scale: 1.6; opacity: 0; } }
 
 /* ---------- pasek mobilny ---------- */
 .mbar { display: none; }
@@ -369,6 +412,34 @@ details p { color: var(--kreda-2); padding-bottom: 1.2rem; margin: 0; }
   }
   .mbar .btn { min-height: 46px; padding: .5rem; }
 }
+
+/* ---------- ruch: wejście hero, pojawianie się przy przewijaniu, lekki paralaks zdjęć ----------
+   Bez JS i przy „ogranicz ruch” w systemie wszystko jest od razu widoczne i nieruchome. */
+[data-px] { overflow: hidden; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-bg { translate: 0 var(--py, 0px); animation: hero-zoom 2.4s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-in > *, .facts li { animation: hero-up .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1 { animation-delay: .05s; }
+  .hero-sub { animation-delay: .2s; }
+  .hero .lead { animation-delay: .32s; }
+  .cta-row { animation-delay: .44s; }
+  .facts li:nth-child(1) { animation-delay: .6s; }
+  .facts li:nth-child(2) { animation-delay: .68s; }
+  .facts li:nth-child(3) { animation-delay: .76s; }
+  .facts li:nth-child(4) { animation-delay: .84s; }
+
+  /* zdjęcie lekko większe od ramki, przesuwa się w niej przy przewijaniu (--py liczy main.js) */
+  [data-px] img { scale: 1.12; translate: 0 var(--py, 0px); }
+
+  .rv { opacity: 0; translate: 0 34px; transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--rv-d, 0ms), translate 1s cubic-bezier(.2,.7,.2,1) var(--rv-d, 0ms), rotate 1s cubic-bezier(.2,.7,.2,1) var(--rv-d, 0ms); }
+  .rv-paper { translate: 0 48px; rotate: -2.5deg; }
+  .rv.rv-in { opacity: 1; translate: none; rotate: none; }
+  /* pinezka spada na mapę, gdy mapa się pojawi */
+  .foot-map.rv .map-pin svg { translate: 0 -38px; opacity: 0; }
+  .foot-map.rv-in .map-pin svg { translate: none; opacity: 1; transition: translate .7s cubic-bezier(.3,1.5,.5,1) .55s, opacity .25s .55s; }
+}
+@keyframes hero-zoom { from { scale: 1.08; } to { scale: 1; } }
+@keyframes hero-up { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: none; } }
 
 /* ---------- strony proste (dziękujemy, 404, polityka) ---------- */
 .simple { width: min(100% - 2.5rem, 760px); margin: 0 auto; padding: 2.5rem 0 4rem; }

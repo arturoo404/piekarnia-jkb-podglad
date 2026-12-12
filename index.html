@@ -14,7 +14,7 @@
 <meta property="og:description" content="Dowozimy świeże pieczywo do lokali w Krakowie i okolicach. 100% zwrotu niesprzedanego pieczywa, piec do wypieku bez opłat, degustacja gratis.">
 <meta name="theme-color" content="#161514">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script>
 document.addEventListener('submit', function (e) {
   e.preventDefault(); e.stopImmediatePropagation();
@@ -22,7 +22,7 @@ document.addEventListener('submit', function (e) {
   if (m) { m.textContent = 'To jest podgląd strony. Formularz zacznie wysyłać zgłoszenia po wgraniu na serwer.'; m.hidden = false; m.focus(); }
 }, true);
 </script>
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -96,7 +96,7 @@ document.addEventListener('submit', function (e) {
 </section>
 
 <section class="piec" id="piec">
-  <figure class="piec-img">
+  <figure class="piec-img" data-px>
     <img src="img/odpiek-960.webp" srcset="img/odpiek-480.webp 480w, img/odpiek-960.webp 960w" sizes="(min-width: 900px) 50vw, 100vw" width="960" height="720" loading="lazy" alt="Pieczywo wypiekające się w piecu">
   </figure>
   <div class="piec-txt">
@@ -121,9 +121,9 @@ document.addEventListener('submit', function (e) {
       <p>Chleby, bułki, słodkie wypieki i przekąski. Cennik hurtowy prześlemy po Twoim zgłoszeniu albo przywieziemy razem z degustacją.</p>
     </div>
     <div class="shots">
-      <img class="shot-big" src="img/chleb-960.webp" srcset="img/chleb-480.webp 480w, img/chleb-960.webp 960w" sizes="(min-width: 760px) 58vw, 100vw" width="960" height="720" loading="lazy" alt="Chleby żytnie i wieloziarniste">
-      <img src="img/bulki-480.webp" srcset="img/bulki-480.webp 480w, img/bulki-960.webp 960w" sizes="(min-width: 760px) 30vw, 50vw" width="480" height="360" loading="lazy" alt="Świeże bułki w koszu">
-      <img src="img/slodkie-480.webp" srcset="img/slodkie-480.webp 480w, img/slodkie-960.webp 960w" sizes="(min-width: 760px) 30vw, 50vw" width="480" height="360" loading="lazy" alt="Słodkie drożdżowe wypieki">
+      <div class="shot shot-big" data-px><img src="img/chleb-960.webp" srcset="img/chleb-480.webp 480w, img/chleb-960.webp 960w" sizes="(min-width: 760px) 58vw, 100vw" width="960" height="720" loading="lazy" alt="Chleby żytnie i wieloziarniste"></div>
+      <div class="shot" data-px><img src="img/bulki-480.webp" srcset="img/bulki-480.webp 480w, img/bulki-960.webp 960w" sizes="(min-width: 760px) 30vw, 50vw" width="480" height="360" loading="lazy" alt="Świeże bułki w koszu"></div>
+      <div class="shot" data-px><img src="img/slodkie-480.webp" srcset="img/slodkie-480.webp 480w, img/slodkie-960.webp 960w" sizes="(min-width: 760px) 30vw, 50vw" width="480" height="360" loading="lazy" alt="Słodkie drożdżowe wypieki"></div>
     </div>
     <div class="sheet">
       <p class="sheet-head"><strong>Oferta Piekarni JKB</strong><span>Ceny hurtowe w ofercie dla Twojego lokalu</span></p>
@@ -248,7 +248,7 @@ document.addEventListener('submit', function (e) {
 
 <section class="sec onas" id="o-nas">
   <div class="wrap onas-in">
-    <figure class="onas-img">
+    <figure class="onas-img" data-px>
       <img src="img/piekarnia-960.webp" srcset="img/piekarnia-480.webp 480w, img/piekarnia-960.webp 960w" sizes="(min-width: 900px) 40vw, 100vw" width="960" height="720" loading="lazy" alt="Pieczywo na półkach piekarni">
     </figure>
     <div>
@@ -319,7 +319,7 @@ document.addEventListener('submit', function (e) {
 
     <form class="form" action="#formularz" method="post" novalidate>
       <div class="form-msg" role="alert" tabindex="-1" hidden></div>
-      <input type="hidden" name="token" value="1796960059.468229a4cabb0fb04669ed5f8bd9e630688ac57ede5690834741adb8e0fc3637">
+      <input type="hidden" name="token" value="1797040199.e152b80226ad74967afbe5200869447bf4b278f9765a45ea974773f607765bc9">
       <div class="hp" aria-hidden="true">
         <label for="hp_q7">Zostaw to pole puste</label>
         <input type="text" id="hp_q7" name="hp_q7" tabindex="-1" autocomplete="off">
@@ -402,10 +402,33 @@ document.addEventListener('submit', function (e) {
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <img class="foot-logo" src="img/logo-96.webp" srcset="img/logo-96.webp 1x, img/logo-192.webp 2x" width="64" height="72" alt="" loading="lazy">
-    <p><strong>PIEKARNIA JKB DĄBROWSCY S.C.</strong><br>ul. Podbory 17, 32-050 Skawina<br>NIP: 9442029235</p>
-    <p><a href="tel:+48504670529">504 670 529</a><br><a href="mailto:piekarniajkb@interia.pl">piekarniajkb@interia.pl</a></p>
-    <p><a href="polityka-prywatnosci.html">Polityka prywatności</a><br>Strona nie używa plików cookies.</p>
+    <div class="foot-info">
+      <img class="foot-logo" src="img/logo-96.webp" srcset="img/logo-96.webp 1x, img/logo-192.webp 2x" width="64" height="72" alt="" loading="lazy">
+      <div class="foot-cols">
+        <div>
+          <p class="foot-h">Adres</p>
+          <p><strong>PIEKARNIA JKB DĄBROWSCY S.C.</strong><br>ul. Podbory 17<br>32-050 Skawina<br>NIP: 9442029235</p>
+        </div>
+        <div>
+          <p class="foot-h">Kontakt</p>
+          <p><a href="tel:+48504670529">504 670 529</a><br><a href="mailto:piekarniajkb@interia.pl">piekarniajkb@interia.pl</a><br>Telefon odbieramy w godz. 8:00–18:00</p>
+        </div>
+        <p class="foot-legal"><a href="polityka-prywatnosci.html">Polityka prywatności</a><br>Strona nie używa plików cookies.</p>
+      </div>
+    </div>
+    <figure class="foot-map">
+      <a class="map-box" href="https://www.google.com/maps/search/?api=1&amp;query=Podbory+17+32-050+Skawina" rel="noopener" target="_blank">
+        <img src="img/mapa-720.webp" srcset="img/mapa-720.webp 1x, img/mapa-1440.webp 2x" width="720" height="450" loading="lazy" alt="Mapa Skawiny z zaznaczoną Piekarnią JKB przy ul. Podbory 17.">
+        <span class="map-pin" aria-hidden="true"><svg viewBox="0 0 34 46" width="34" height="46" focusable="false"><path d="M17 1.5C8.4 1.5 1.5 8.3 1.5 16.9 1.5 28.4 17 44.5 17 44.5s15.5-16.1 15.5-27.6C32.5 8.3 25.6 1.5 17 1.5z" fill="#D6A84C" stroke="#1B1917" stroke-width="2"/><circle cx="17" cy="16.6" r="5.8" fill="#1B1917"/></svg></span>
+        <span class="map-tag" aria-hidden="true">Piekarnia JKB</span>
+        <span class="map-load">Pokaż mapę Google</span>
+      </a>
+      <figcaption class="map-cap">
+        <a class="map-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Podbory+17%2C+32-050+Skawina" rel="noopener" target="_blank">Wyznacz trasę do piekarni</a>
+        <span class="map-src">Mapa © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">autorzy OpenStreetMap</a></span>
+        <span class="map-note">Mapa Google włącza się dopiero po kliknięciu. Wtedy Google może zapisać swoje pliki cookies (<a href="polityka-prywatnosci.html#mapa">więcej</a>).</span>
+      </figcaption>
+    </figure>
   </div>
 </footer>
 
